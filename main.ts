@@ -11,5 +11,10 @@ You spent the whole day weighing other people's words with care, and nobody weig
 Rest here a little. When you are ready, the next page will wait. Thank you — not for the verdict, but for reading slowly, and for staying kind while you did it.`;
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+const chars = [...TEXT].length;
+if (chars < 1 || chars > 1000) {
+  throw new Error(`entry.txt must be 1-1000 characters, got ${chars}`);
+}
 mkdirSync(outDir, { recursive: true });
 writeFileSync(`${outDir}/entry.txt`, TEXT, "utf8");
+console.log(`wrote ${chars} characters to ${outDir}/entry.txt`);
